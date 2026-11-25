@@ -1,57 +1,27 @@
-# 0xbiel Portfolio
+# Biel Oliver, 0xbiel Portfolio
 
-This is my personal portfolio, built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). It showcases my projects, skills, education, and contact information.
+Personal portfolio built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), and TypeScript.
 
-## ✨ Features
+## Structure
 
-- Modern, responsive design
-- Project filtering by category
-- Skills and tools overview with icons
-- Education and certifications section
-- Contact and social links
-- Built with modular React components
+- `src/data/portfolio.ts`: bio, featured projects, archive, education, credentials, and links.
+- `src/app/page.tsx`: main portfolio page.
+- `src/components/`: page components (`PixelWave`, `WorkShowcase`, `EditorialSections`, `PixelBanner`, `PixelMark`).
+- `public/images/`: local project screenshots.
 
-## 🚀 Tech Stack
-
-- [Next.js](https://nextjs.org/)
-- [React](https://react.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- TypeScript
-
-## 🛠️ Getting Started
-
-Clone the repo and install dependencies:
+## Development
 
 ```bash
-git clone https://github.com/0xbiel/portfolio.git
-cd portfolio
 npm install
-```
-
-Run the development server:
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 📁 Project Structure
+## Production build
 
-- `src/app/page.tsx` – Main portfolio page
-- `src/components/ui/` – Reusable UI components
-- `public/images/` – Project screenshots and icons
-
-## 🖼️ Customization
-
-- Add or edit your projects in `src/app/page.tsx`
-- Update skills, education, and links in the same file
-- Add images/screenshots to `public/images/`
-
-## 📦 Deployment
-
-Deploy easily on [Vercel](https://vercel.com/) or your preferred platform.
-
-## 📫 Contact
-
-Feel free to reach out via [email](mailto:hello@biel.codes) or connect on [GitHub](https://github.com/0xbiel) and [Twitter](https://x.com/0xbiel).
+```bash
+npm run lint
+npm run build
+npm run start
+```

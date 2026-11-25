@@ -11,22 +11,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "github.com",
+        hostname: "kerbform.biel.codes",
         port: "",
         pathname: "/**",
       },
-      {
-        protocol: "https",
-        hostname: "www.upv.es",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "upload.wikimedia.org",
-        port: "",
-        pathname: "/**",
-      }
     ],
   },
 };
