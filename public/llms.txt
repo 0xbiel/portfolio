@@ -1,0 +1,26 @@
+# Biel Oliver (0xbiel)
+
+> Personal website and software portfolio of Biel Oliver (handle: 0xbiel), a Computer Engineering and Business Administration student at Universitat Politècnica de València (UPV), from Mallorca, Spain.
+
+## Canonical profiles
+
+- Website: https://biel.codes
+- LinkedIn: https://www.linkedin.com/in/bieloliver/
+- GitHub: https://github.com/0xbiel
+- X: https://x.com/0xbiel
+- Dune: https://dune.com/0xbiel
+
+## Selected projects
+
+- Kerbform (https://kerbform.biel.codes | https://github.com/0xbiel/crossover-ffb): Native macOS menu bar app and C DirectInput 8 bridge bringing 500 Hz force feedback and telemetry haptics to Logitech racing wheels (G923, G29) in Windows racing sims under CrossOver and Wine.
+- Palladium (https://github.com/0xbiel/notes): Native macOS Markdown notebook built in Swift and AppKit with multi-file transactional AI edits, conflict detection, recoverable checkpoints, local whisper.cpp dictation, and an on-device embedding graph.
+- UPV Grade Stats (https://grades.biel.works | https://github.com/0xbiel/upv-grade-stats): Next.js and Supabase web app used by students and teachers to inspect grade distributions, with browser-side AES-GCM encrypted link sharing.
+- Goat Analytics (https://dune.com/0xbiel/goat): Archived SQL Dune dashboards built for the Goat core team to track TVL, revenue, and vault performance across chains.
+- ConvexFix (https://github.com/0xbiel/ConvexFix): Solidity reproduction of a missing reward-token edge case investigated during a live withdrawal issue.
+- Goat Sim (https://github.com/0xbiel/goat-simulator): Open-source Next.js simulator for modeling vault growth and compounding.
+- UPV Bot (https://github.com/0xbiel/upv-bot): Python CLI automating gym and campus facility reservations on the UPV intranet.
+
+## Education
+
+- Universitat Politècnica de València (UPV): Double Degree in Computer Engineering and Business Administration (expected Jul 2029). First-year academic excellence award in the joint-degree category.
+- Languages: Spanish (Native), Catalan (Native), English (Fluent).

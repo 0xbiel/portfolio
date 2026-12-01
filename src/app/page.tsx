@@ -65,7 +65,7 @@ export default function Home() {
               <a
                 href="https://www.linkedin.com/in/bieloliver/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="h-[40px] px-[10px] font-mono text-xs uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--green)] inline-flex items-center gap-1.5 transition-colors"
               >
                 LinkedIn
@@ -74,7 +74,7 @@ export default function Home() {
               <a
                 href="https://github.com/0xbiel"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="h-[40px] px-[10px] font-mono text-xs uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--purple)] inline-flex items-center gap-1.5 transition-colors"
               >
                 GitHub

@@ -150,16 +150,6 @@ export const featuredProjects: FeaturedProject[] = [
   },
 ];
 
-export const upcomingWork = [
-  {
-    title: "Low-level graphics and macOS ports",
-    status: "Coming soon",
-    summary:
-      "I'm porting PS4 graphics and runtime layers to macOS to get a seventh-entry console racing sim running on Apple Silicon. It is not public yet.",
-    area: ["PS4", "Graphics", "macOS"],
-  },
-];
-
 export const archiveProjects: ArchiveProject[] = [
   {
     title: "ConvexFix",

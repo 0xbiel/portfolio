@@ -16,7 +16,7 @@ export default function PixelBanner() {
           <a
             href={profile.socials[0].href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             className="pixel-btn pixel-pill-purple h-[40px] px-[20px] text-sm font-medium inline-flex items-center gap-2 hover:brightness-110 transition self-start sm:self-auto shrink-0"
           >
             Connect on LinkedIn
@@ -31,7 +31,7 @@ export default function PixelBanner() {
               key={social.label}
               href={social.href}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               className="group p-[20px] border-r border-b border-[var(--line)] flex flex-col gap-1.5 hover:bg-[var(--purple-soft)] transition-colors"
             >
               <span className="editorial-kicker flex items-center justify-between">

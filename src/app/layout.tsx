@@ -20,6 +20,26 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://biel.codes"),
   title: "0xbiel | Portfolio",
   description,
+  authors: [{ name: "Biel Oliver", url: "https://biel.codes" }],
+  creator: "Biel Oliver",
+  keywords: [
+    "Biel Oliver",
+    "0xbiel",
+    "Kerbform",
+    "Palladium",
+    "UPV",
+    "macOS",
+    "Swift",
+    "TypeScript",
+    "software developer",
+  ],
+  alternates: {
+    canonical: "https://biel.codes",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/favicon.ico",
   },
@@ -38,6 +58,48 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://biel.codes/#person",
+      name: "Biel Oliver",
+      alternateName: "0xbiel",
+      url: "https://biel.codes",
+      description,
+      jobTitle: "Computer Engineering and Business Administration Student",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Universitat Politècnica de València",
+      },
+      knowsAbout: [
+        "macOS development",
+        "Swift",
+        "C",
+        "TypeScript",
+        "Next.js",
+        "AI systems",
+        "USB HID",
+        "Force feedback",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/bieloliver/",
+        "https://github.com/0xbiel",
+        "https://x.com/0xbiel",
+        "https://dune.com/0xbiel",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://biel.codes/#website",
+      url: "https://biel.codes",
+      name: "0xbiel | Portfolio",
+      publisher: { "@id": "https://biel.codes/#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,6 +107,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
         <Analytics />

@@ -3,7 +3,6 @@ import {
   archiveProjects,
   featuredProjects,
   leadProject,
-  upcomingWork,
   type PillTone,
 } from "@/data/portfolio";
 import { PixelArrow } from "@/components/PixelMark";
@@ -285,43 +284,6 @@ export default function WorkShowcase() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-      </div>
-
-      {/* Coming soon / In progress */}
-      <div className="max-w-[1280px] mx-auto px-[20px] sm:px-[40px] py-[40px] sm:py-[50px] grid grid-cols-1 lg:grid-cols-12 gap-[30px] lg:gap-0">
-        <div className="lg:col-span-4 lg:pr-[40px] space-y-[10px]">
-          <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] leading-[1.1]">
-            Coming soon.
-          </h3>
-          <p className="editorial-kicker">IN PROGRESS · NOT PUBLIC YET</p>
-        </div>
-
-        <div className="lg:col-span-8 divide-y divide-[var(--line)] border border-[var(--line)] bg-[var(--paper)]">
-          {upcomingWork.map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-[15px] p-[20px]"
-            >
-              <div className="space-y-1.5 max-w-xl">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-medium text-base text-[var(--ink)]">
-                    {item.title}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--purple)]">
-                    {item.area.join(" · ")}
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed text-[var(--muted)]">
-                  {item.summary}
-                </p>
-              </div>
-
-              <span className="pixel-pill pixel-pill-green h-[20px] px-[10px] font-mono text-[10px] uppercase tracking-[0.08em] font-medium inline-flex items-center shrink-0 self-start sm:self-center">
-                {item.status}
-              </span>
-            </div>
           ))}
         </div>
       </div>
