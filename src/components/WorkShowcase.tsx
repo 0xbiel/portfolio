@@ -38,8 +38,17 @@ function ProjectInfo({ project, number }: { project: FeaturedProject; number: nu
         </span>
         {project.kicker}
       </p>
-      <h3 className={`mt-4 font-medium leading-none tracking-[-0.045em] ${number === 1 ? "text-5xl xl:text-6xl" : "text-4xl"}`}>
-        {project.title}
+      <h3 className="mt-4 text-4xl leading-none font-medium tracking-[-0.045em]">
+        {project.id === leadProject.id ? (
+          <Image
+            src="/images/armgt.svg"
+            alt={project.title}
+            width={164}
+            height={84}
+            unoptimized
+            className="h-auto w-32 [color-scheme:light_dark] xl:w-[148px]"
+          />
+        ) : project.title}
       </h3>
       <p className="mt-4 max-w-[59ch] text-base leading-relaxed">{project.story}</p>
       {project.detail && <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{project.detail}</p>}
