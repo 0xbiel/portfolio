@@ -2,55 +2,46 @@ import { profile } from "@/data/portfolio";
 import { PixelArrow } from "@/components/PixelMark";
 
 export default function PixelBanner() {
-  return (
-    <footer id="contact" className="scroll-mt-10">
-      <div className="max-w-[1280px] mx-auto px-[20px] sm:px-[40px] pt-[50px] sm:pt-[70px] pb-[60px] sm:pb-[80px]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-[20px] mb-[40px]">
-          <div className="space-y-[10px]">
-            <p className="editorial-kicker">GET IN TOUCH</p>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.06]">
-              Have a question or want to say hi?
-            </h2>
-          </div>
+  const [linkedIn, ...otherProfiles] = profile.socials;
 
+  return (
+    <footer id="contact" className="border-t border-[var(--line)] bg-[var(--paper)] text-[var(--ink)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 px-5 sm:px-10 md:grid-cols-12">
+        <div className="flex items-center py-[30px] md:col-span-6 md:py-10 md:pr-10 lg:col-span-7">
+          <h2 className="text-[clamp(3.2rem,7vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.045em]">
+            Say hi<span className="text-[var(--purple)]">.</span>
+          </h2>
+        </div>
+        <div className="flex flex-col items-start justify-between gap-5 border-t border-[var(--line)] py-6 md:col-span-6 md:border-t-0 md:border-l md:py-[30px] md:pl-10 lg:col-span-5">
           <a
-            href={profile.socials[0].href}
+            href={linkedIn.href}
             target="_blank"
             rel="noopener noreferrer me"
-            className="pixel-btn pixel-pill-purple h-[40px] px-[20px] text-sm font-medium inline-flex items-center gap-2 hover:brightness-110 transition self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.07em] uppercase hover:text-[var(--purple)] sm:text-[13px]"
           >
-            Connect on LinkedIn
-            <PixelArrow className="w-3 h-3" />
+            Connect on {linkedIn.label} <PixelArrow className="size-3 text-[var(--purple)]" />
           </a>
+          <p className="max-w-[38ch] text-sm leading-[1.5] text-[var(--muted)]">
+            Trying one of my projects or working on something similar? I’d love to hear what you’re building.
+          </p>
         </div>
-
-        {/* Socials Row: 4 cols × 300px = 1200px exact */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--line)] bg-[var(--paper)]">
-          {profile.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="group p-[20px] border-r border-b border-[var(--line)] flex flex-col gap-1.5 hover:bg-[var(--purple-soft)] transition-colors"
-            >
-              <span className="editorial-kicker flex items-center justify-between">
-                {social.label}
-                <PixelArrow className="w-2.5 h-2.5 opacity-50 group-hover:opacity-100 group-hover:text-[var(--purple)] transition" />
-              </span>
-              <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--purple)] transition-colors truncate">
-                {social.value}
-              </span>
-            </a>
-          ))}
-        </div>
-
-        {/* Bottom colophon */}
-        <div className="mt-[30px] flex flex-col sm:flex-row items-center justify-between gap-[10px] font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
-          <span>
-            {profile.name} · {profile.handle}
-          </span>
-          <span>{profile.location}</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--line)] py-4 font-mono text-[11px] tracking-[0.07em] text-[var(--muted)] uppercase sm:text-xs md:col-span-12">
+          <nav aria-label="Other social profiles" className="flex gap-4 sm:gap-6">
+            {otherProfiles.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer me"
+                className="inline-flex items-center gap-1.5 py-2 hover:text-[var(--ink)]"
+              >
+                {social.label}<PixelArrow className="size-2.5" />
+              </a>
+            ))}
+          </nav>
+          <a href="#top" className="inline-flex items-center gap-2 py-2 hover:text-[var(--ink)]">
+            Back to top <PixelArrow className="size-3 -rotate-45" />
+          </a>
         </div>
       </div>
     </footer>

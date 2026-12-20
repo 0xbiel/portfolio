@@ -12,7 +12,12 @@
 
 ## Selected projects
 
+- armGT (https://github.com/0xbiel/armGT): Runs Gran Turismo 7 on Apple Silicon with a native ARM64 process and Metal renderer.
+- RouteSwitch (https://github.com/0xbiel/routeswitch): SwiftUI menu bar app for routing selected apps or all eligible traffic through NordVPN.
 - Kerbform (https://kerbform.biel.codes | https://github.com/0xbiel/crossover-ffb): Native macOS menu bar app and C DirectInput 8 bridge bringing 500 Hz force feedback and telemetry haptics to Logitech racing wheels (G923, G29) in Windows racing sims under CrossOver and Wine.
+
+## Other projects
+
 - Palladium (https://github.com/0xbiel/notes): Native macOS Markdown notebook built in Swift and AppKit with multi-file transactional AI edits, conflict detection, recoverable checkpoints, local whisper.cpp dictation, and an on-device embedding graph.
 - UPV Grade Stats (https://grades.biel.works | https://github.com/0xbiel/upv-grade-stats): Next.js and Supabase web app used by students and teachers to inspect grade distributions, with browser-side AES-GCM encrypted link sharing.
 - Goat Analytics (https://dune.com/0xbiel/goat): Archived SQL Dune dashboards built for the Goat core team to track TVL, revenue, and vault performance across chains.

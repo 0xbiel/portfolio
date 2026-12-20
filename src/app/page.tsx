@@ -10,7 +10,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col">
       <main className="flex-1">
         {/* Top Swiss Header Bar */}
-        <header className="border-b border-[var(--line)] bg-[var(--paper)]">
+        <header id="top" className="border-b border-[var(--line)] bg-[var(--paper)]">
           <div className="max-w-[1280px] mx-auto px-[20px] sm:px-[40px] grid grid-cols-1 md:grid-cols-12">
             {/* Left: Main handle */}
             <div className="md:col-span-6 lg:col-span-7 py-[30px] md:py-[40px] md:pr-[40px] flex items-center">
@@ -47,7 +47,7 @@ export default function Home() {
 
           {/* Intro statement reveals about 1s after the hero wave sweeps in */}
           <section
-            id="about"
+            id="intro"
             className="reveal-after-hero relative z-10 max-w-[1280px] mx-auto px-[20px] sm:px-[40px] pt-[30px] sm:pt-[40px] pb-[50px] sm:pb-[70px]"
           >
             <p className="text-[clamp(1.5rem,3.2vw,2.65rem)] font-normal tracking-[-0.028em] leading-[1.18] text-[var(--ink)] max-w-[36ch]">

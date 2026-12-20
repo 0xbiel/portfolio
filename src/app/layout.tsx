@@ -14,17 +14,19 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Biel Oliver, Computer Engineering and Business Administration student at UPV. Building macOS software, AI systems, and web tools.";
+  "Biel Oliver, Computer Engineering and Business Administration student at UPV. Building native macOS apps, graphics software, and tools for racing hardware.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://biel.codes"),
-  title: "0xbiel | Portfolio",
+  title: "Biel Oliver (0xbiel) | Portfolio",
   description,
   authors: [{ name: "Biel Oliver", url: "https://biel.codes" }],
   creator: "Biel Oliver",
   keywords: [
     "Biel Oliver",
     "0xbiel",
+    "armGT",
+    "RouteSwitch",
     "Kerbform",
     "Palladium",
     "UPV",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "0xbiel | Portfolio",
+    title: "Biel Oliver (0xbiel) | Portfolio",
     description,
     url: "https://biel.codes",
     siteName: "0xbiel",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "0xbiel | Portfolio",
+    title: "Biel Oliver (0xbiel) | Portfolio",
     description,
     creator: "@0xbiel",
   },
@@ -94,7 +96,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://biel.codes/#website",
       url: "https://biel.codes",
-      name: "0xbiel | Portfolio",
+      name: "Biel Oliver (0xbiel) | Portfolio",
       publisher: { "@id": "https://biel.codes/#person" },
     },
   ],

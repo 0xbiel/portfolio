@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "0xbiel | Portfolio";
+export const alt = "Biel Oliver (0xbiel) | Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -57,17 +57,17 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "920px" }}>
           <div style={{ fontSize: 42, lineHeight: 1.2, letterSpacing: "-0.025em", color: "#f4f4f5" }}>
-            Building macOS software, low-level graphics ports, and AI tools.
+            Native macOS apps, graphics, and racing hardware.
           </div>
           <div style={{ display: "flex", gap: "14px", fontSize: 18, fontWeight: 600 }}>
+            <span style={{ backgroundColor: "#ed4247", color: "#ffffff", padding: "8px 18px" }}>
+              armGT
+            </span>
+            <span style={{ backgroundColor: "#377dff", color: "#ffffff", padding: "8px 18px" }}>
+              RouteSwitch
+            </span>
             <span style={{ backgroundColor: "#a564e3", color: "#ffffff", padding: "8px 18px" }}>
-              KERBFORM
-            </span>
-            <span style={{ backgroundColor: "#83d136", color: "#0a0a0a", padding: "8px 18px" }}>
-              PALLADIUM
-            </span>
-            <span style={{ backgroundColor: "#f4f4f5", color: "#0a0a0a", padding: "8px 18px" }}>
-              UPV GRADE STATS
+              Kerbform
             </span>
           </div>
         </div>
