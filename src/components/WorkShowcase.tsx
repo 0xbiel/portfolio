@@ -66,7 +66,7 @@ function ProjectInfo({ project, number }: { project: FeaturedProject; number: nu
 export default function WorkShowcase() {
   return (
     <section id="work" aria-labelledby="work-heading" className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-10">
-      <header className="flex flex-wrap items-baseline justify-between gap-5 border-t border-[var(--line-strong)] py-8 sm:py-10">
+      <header className="reveal-on-scroll flex flex-wrap items-baseline justify-between gap-5 border-t border-[var(--line-strong)] py-8 sm:py-10">
         <h2 id="work-heading" className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
           Selected work<span className="text-[var(--purple)]">.</span>
         </h2>
@@ -80,14 +80,14 @@ export default function WorkShowcase() {
         </nav>
       </header>
 
-      <article id={leadProject.id} className="grid scroll-mt-8 items-center gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-10 xl:gap-14">
+      <article id={leadProject.id} className="reveal-children grid scroll-mt-8 items-center gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-10 xl:gap-14">
         <ProjectDemo src={leadProject.video} poster={leadProject.poster} preview={leadProject.preview} />
         <ProjectInfo project={leadProject} number={1} />
       </article>
 
       <div className="my-10 grid gap-10 border-t border-[var(--line)] pt-10 md:grid-cols-2 sm:my-14 sm:pt-14">
         {featuredProjects.map((project, index) => (
-          <article key={project.id} id={project.id} className="flex scroll-mt-8 flex-col gap-6">
+          <article key={project.id} id={project.id} className="reveal-children flex scroll-mt-8 flex-col gap-6">
             <a
               href={project.links[0].href}
               target="_blank"

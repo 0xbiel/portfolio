@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --cell: 10px;
   --paper: #ffffff;
   --paper-elevated: #ffffff;
   --surface: #f7f7f8;
@@ -9,7 +8,6 @@
   --muted: #66666d;
   --line: rgba(10, 10, 10, 0.14);
   --line-strong: rgba(10, 10, 10, 0.26);
-  --grid-line: rgba(10, 10, 10, 0.06);
   --purple: #8e4ec6;
   --purple-deep: #6b34a0;
   --purple-soft: rgba(142, 78, 198, 0.12);
@@ -27,7 +25,6 @@
     --muted: #93939d;
     --line: rgba(255, 255, 255, 0.14);
     --line-strong: rgba(255, 255, 255, 0.26);
-    --grid-line: rgba(255, 255, 255, 0.06);
     --purple: #a564e3;
     --purple-deep: #8e4ec6;
     --purple-soft: rgba(165, 100, 227, 0.18);
@@ -58,12 +55,6 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--cell) var(--cell);
-  /* Aligns a vertical grid line directly on viewport center (50%) and horizontal grid at y=0 */
-  background-position: calc(50% + 5px) 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -150,8 +141,34 @@ body {
     border: 1px solid var(--line);
   }
 
-  .reveal-after-hero {
-    animation: revealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;
+  .reveal-on-load {
+    animation: revealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Tied to scroll position. Browsers without view timelines just show the content. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Link targets use reveal-children, so their own position never shifts mid-jump */
+      .reveal-on-scroll,
+      .reveal-children > * {
+        animation: riseIn linear both;
+        /* The variable stops the CSS minifier folding view() into the shorthand, which is invalid */
+        --reveal-timeline: view();
+        animation-timeline: var(--reveal-timeline);
+        animation-range: entry 0px entry 240px;
+      }
+    }
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -171,7 +188,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .reveal-after-hero {
+  .reveal-on-load {
     animation: none;
     opacity: 1;
     transform: none;

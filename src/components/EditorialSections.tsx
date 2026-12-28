@@ -6,7 +6,7 @@ export default function EditorialSections() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="mx-auto grid max-w-[1280px] scroll-mt-8 gap-10 px-5 pb-20 sm:px-10 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:pb-28">
-      <div>
+      <div className="reveal-on-scroll">
         <h2 id="about-title" className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
           About me<span className="text-[var(--purple)]">.</span>
         </h2>
@@ -22,7 +22,7 @@ export default function EditorialSections() {
           ))}
         </ul>
       </div>
-      <div id="background">
+      <div id="background" className="reveal-on-scroll">
         <h3 className="editorial-kicker mb-6">Education & credentials</h3>
         <ol className="ml-1 border-l border-[var(--line-strong)] pl-6">
           <li className="relative pb-7">
