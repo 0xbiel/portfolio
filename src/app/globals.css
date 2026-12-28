@@ -156,6 +156,11 @@ body {
     animation: revealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
   }
 
+  /* For the first things on screen: they move but never hide, so the page has content from its first paint */
+  .slide-on-load {
+    animation: slideUp 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+  }
+
   /* Tied to scroll position. Browsers without view timelines just show the content. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -183,6 +188,12 @@ body {
   }
 }
 
+@keyframes slideUp {
+  from {
+    transform: translateY(14px);
+  }
+}
+
 @keyframes revealUp {
   from {
     opacity: 0;
@@ -199,6 +210,7 @@ body {
     scroll-behavior: auto;
   }
 
+  .slide-on-load,
   .reveal-on-load {
     animation: none;
     opacity: 1;

@@ -144,7 +144,8 @@ export default function WorkShowcase() {
                 src={project.image}
                 alt={project.imageAlt}
                 fill
-                unoptimized
+                sizes="(min-width: 1280px) 530px, (min-width: 768px) 42vw, 84vw"
+                quality={85}
                 className={`object-contain p-[5%] drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] ${project.imageNote ? "max-sm:pb-9" : ""}`}
               />
               {project.imageNote && (

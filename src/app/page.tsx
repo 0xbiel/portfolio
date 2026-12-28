@@ -15,7 +15,7 @@ export default function Home() {
           <header id="top">
             <div className="max-w-[1280px] mx-auto px-[20px] sm:px-[40px] grid grid-cols-1 md:grid-cols-12 md:[align-items:last_baseline]">
               {/* Left: Main handle */}
-              <div className="md:col-span-6 lg:col-span-7 reveal-on-load py-[30px] md:py-[40px] md:pr-[40px] flex items-center">
+              <div className="md:col-span-6 lg:col-span-7 slide-on-load py-[30px] md:py-[40px] md:pr-[40px] flex items-center">
                 <h1 className="text-[clamp(3.2rem,7vw,4.75rem)] font-medium tracking-[-0.045em] leading-[0.95] text-[var(--ink)]">
                   {profile.handle}
                   <span className="text-[var(--purple)]">.</span>
@@ -23,7 +23,7 @@ export default function Home() {
               </div>
 
               {/* Right: Metadata */}
-              <div className="md:col-span-6 lg:col-span-5 reveal-on-load [--reveal-delay:120ms] pb-[24px] md:py-[30px] md:pl-[40px] flex flex-col md:items-end md:text-right">
+              <div className="md:col-span-6 lg:col-span-5 slide-on-load [--reveal-delay:120ms] pb-[24px] md:py-[30px] md:pl-[40px] flex flex-col md:items-end md:text-right">
                 <div className="space-y-1 font-mono text-xs sm:text-[13px] tracking-[0.07em] uppercase text-[var(--ink)]">
                   <p>{profile.name}</p>
                   <p className="text-[var(--muted)]">{profile.heroSubtitleTop}</p>

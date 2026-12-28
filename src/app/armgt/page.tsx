@@ -8,14 +8,13 @@ import { leadProject } from "@/data/portfolio";
 const title = "How I built armGT | Biel Oliver";
 const description =
   "How Gran Turismo 7 for PS4 came to run natively on Apple Silicon, and the problems solved along the way.";
-const images = [{ url: "/images/armgt.jpg", width: 1920, height: 1080, alt: "Gran Turismo 7 running on a Mac with armGT" }];
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "https://biel.codes/armgt" },
-  openGraph: { title, description, url: "https://biel.codes/armgt", siteName: "0xbiel", type: "article", images },
-  twitter: { card: "summary_large_image", title, description, creator: "@0xbiel", images },
+  openGraph: { title, description, url: "https://biel.codes/armgt", siteName: "0xbiel", type: "article" },
+  twitter: { card: "summary_large_image", title, description, creator: "@0xbiel" },
 };
 
 // Pinned to a commit so the line numbers stay right as armGT changes
@@ -71,14 +70,14 @@ export default function ArmGT() {
         <Link href="/#armgt" className="inline-flex items-center gap-2 py-2 font-mono text-xs tracking-[0.07em] text-[var(--muted)] uppercase hover:text-[var(--purple)]">
           <PixelArrow className="size-2.5 -rotate-[135deg]" /> Biel Oliver
         </Link>
-        <h1 className="reveal-on-load mt-10 text-[clamp(2.8rem,7vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.045em] lg:mt-14">
+        <h1 className="slide-on-load mt-10 text-[clamp(2.8rem,7vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.045em] lg:mt-14">
           How I built armGT<span className="text-[var(--purple)]">.</span>
         </h1>
-        <p className="reveal-on-load mt-6 max-w-[46ch] text-xl leading-snug tracking-tight text-[var(--muted)] [--reveal-delay:120ms] sm:text-2xl">
+        <p className="slide-on-load mt-6 max-w-[46ch] text-xl leading-snug tracking-tight text-[var(--muted)] [--reveal-delay:120ms] sm:text-2xl">
           Gran Turismo 7 is a PS4 game. I wanted to race it on my Mac, so I had to find out what was in the way.
         </p>
         <div className="mt-10 lg:mt-14">
-          <ProjectDemo src={leadProject.video} poster={leadProject.poster} preview={leadProject.preview} />
+          <ProjectDemo src={leadProject.video} poster={leadProject.poster} preview={leadProject.preview} priority />
         </div>
 
         <section aria-labelledby="rosetta" className="mt-16 grid gap-6 border-t border-[var(--line-strong)] pt-8 sm:pt-10 lg:mt-24 lg:grid-cols-[2fr_3fr] lg:gap-20">

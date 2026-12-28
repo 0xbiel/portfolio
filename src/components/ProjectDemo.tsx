@@ -1,8 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
-export default function ProjectDemo({ src, poster, preview }: { src: string; poster: string; preview: string }) {
+interface ProjectDemoProps {
+  src: string;
+  poster: string;
+  preview: string;
+  /** Set when the demo is on screen as the page opens */
+  priority?: boolean;
+}
+
+export default function ProjectDemo({ src, poster, preview, priority }: ProjectDemoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [showPoster, setShowPoster] = useState(true);
   const [hovering, setHovering] = useState(false);
@@ -18,6 +27,15 @@ export default function ProjectDemo({ src, poster, preview }: { src: string; pos
 
   return (
     <div className="relative aspect-video overflow-hidden bg-black">
+      {/* Sits behind the video, which stays see-through until it has a frame. Unlike a poster it can be resized per screen */}
+      <Image
+        src={poster}
+        alt=""
+        fill
+        priority={priority}
+        sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 92vw"
+        className="object-contain"
+      />
       <video
         ref={video}
         controls={!showPoster}
@@ -25,10 +43,9 @@ export default function ProjectDemo({ src, poster, preview }: { src: string; pos
         tabIndex={showPoster ? -1 : 0}
         playsInline
         preload="none"
-        poster={poster}
         src={src}
         aria-label="Gran Turismo 7 running on Apple Silicon at Suzuka Circuit"
-        className="h-full w-full"
+        className="relative h-full w-full"
         onPlay={() => setShowPoster(false)}
       />
       {showPoster && hovering && (
@@ -36,7 +53,6 @@ export default function ProjectDemo({ src, poster, preview }: { src: string; pos
           className="pointer-events-none absolute inset-0 size-full object-cover"
           aria-hidden="true"
           src={preview}
-          poster={poster}
           muted
           autoPlay
           loop

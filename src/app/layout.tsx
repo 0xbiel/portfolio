@@ -42,9 +42,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   openGraph: {
     title: "Biel Oliver (0xbiel) | Portfolio",
     description,
@@ -69,6 +66,7 @@ const jsonLd = {
       name: "Biel Oliver",
       alternateName: "0xbiel",
       url: "https://biel.codes",
+      image: "https://biel.codes/images/about-portrait.jpg",
       description,
       jobTitle: "Computer Engineering and Business Administration Student",
       affiliation: {
@@ -96,7 +94,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://biel.codes/#website",
       url: "https://biel.codes",
-      name: "Biel Oliver (0xbiel) | Portfolio",
+      name: "Biel Oliver",
+      alternateName: ["0xbiel", "biel.codes"],
       publisher: { "@id": "https://biel.codes/#person" },
     },
   ],

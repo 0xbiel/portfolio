@@ -108,11 +108,38 @@ function createProgram(gl: WebGLRenderingContext) {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error("Grain shader failed:", gl.getProgramInfoLog(program));
-    return null;
-  }
   return program;
+}
+
+/** Calls back once the program has compiled, without blocking the page where the browser allows it. */
+function whenLinked(gl: WebGLRenderingContext, program: WebGLProgram, done: () => void) {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  let rafId = 0;
+  const check = () => {
+    if (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      rafId = requestAnimationFrame(check);
+    } else if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      done();
+    } else {
+      console.error("Grain shader failed:", gl.getProgramInfoLog(program));
+    }
+  };
+  check();
+  return () => cancelAnimationFrame(rafId);
+}
+
+/** Calls back once the element is within a screen of the viewport. */
+function whenNear(element: Element, done: () => void) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      done();
+    },
+    { rootMargin: "100% 0px" }
+  );
+  observer.observe(element);
+  return () => observer.disconnect();
 }
 
 /** Times `[data-after-horizon]` elements to appear as the horizon, starting now, settles. */
@@ -126,125 +153,156 @@ function revealAfterHorizon(wait = REVEAL_MS) {
   });
 }
 
+type Variant = "horizon" | "footer";
+
+/** Starts drawing on the canvas. Returns a function that stops it and frees the GPU resources. */
+function startGrain(canvas: HTMLCanvasElement, variant: Variant) {
+  const gl = canvas.getContext("webgl", { antialias: false });
+  if (!gl) {
+    // No horizon to wait for
+    if (variant === "horizon") revealAfterHorizon(0);
+    return;
+  }
+
+  const program = createProgram(gl);
+  if (!program) return;
+
+  let stop = () => {};
+  const cancelLink = whenLinked(gl, program, () => {
+    stop = run(gl, program, canvas, variant);
+  });
+
+  return () => {
+    cancelLink();
+    stop();
+    gl.deleteProgram(program);
+  };
+}
+
+function run(gl: WebGLRenderingContext, program: WebGLProgram, canvas: HTMLCanvasElement, variant: Variant) {
+  gl.useProgram(program);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, "a_pos");
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+  const uSize = gl.getUniformLocation(program, "u_size");
+  const uDark = gl.getUniformLocation(program, "u_dark");
+  const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const uTime = gl.getUniformLocation(program, "u_time");
+  const isFooter = variant === "footer";
+  gl.uniform1f(gl.getUniformLocation(program, "u_footer"), isFooter ? 1 : 0);
+  const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const uIntro = gl.getUniformLocation(program, "u_intro");
+  const uScroll = gl.getUniformLocation(program, "u_scroll");
+  let introStart = 0;
+  let intro = 0;
+  let scroll = 0;
+
+  const draw = () => {
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(uSize, width, height);
+    gl.uniform1f(uDark, darkMql.matches ? 1 : 0);
+    gl.uniform1f(uTime, motionMql.matches ? 2.4 : performance.now() * 0.0005);
+    gl.uniform1f(uIntro, motionMql.matches ? 1 : intro);
+    gl.uniform1f(uScroll, motionMql.matches ? 0 : scroll);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  // Also fires once on observe, which does the first draw
+  const resizeObserver = new ResizeObserver(draw);
+  resizeObserver.observe(canvas);
+  darkMql.addEventListener("change", draw);
+
+  let rafId = 0;
+  let lastDraw = 0;
+  let visible = false;
+  const tick = (now: number) => {
+    if (!introStart) {
+      introStart = now;
+      if (!isFooter) revealAfterHorizon();
+    }
+    intro = 1 - Math.pow(1 - Math.min(1, (now - introStart) / INTRO_MS), 3);
+
+    // Ease towards the scroll position so mouse wheel steps look smooth
+    const travel = canvas.getBoundingClientRect().bottom + window.scrollY;
+    const target = Math.min(1, Math.max(0, window.scrollY / travel));
+    const moving = Math.abs(target - scroll) > 0.001;
+    scroll = moving ? scroll + (target - scroll) * 0.18 : target;
+
+    // Full frame rate only while something is reacting; the idle drift needs less
+    if (moving || intro < 1 || now - lastDraw >= FRAME_MS - 2) {
+      lastDraw = now;
+      draw();
+    }
+    // The footer has nothing left to animate once it has settled
+    rafId = isFooter && intro === 1 ? 0 : requestAnimationFrame(tick);
+  };
+  const updateLoop = () => {
+    cancelAnimationFrame(rafId);
+    if (motionMql.matches) draw();
+    else if (visible && !(isFooter && intro === 1)) rafId = requestAnimationFrame(tick);
+  };
+  const intersectionObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (isFooter && !entry.isIntersecting) {
+        // Fully out of view: rewind so the next visit plays it again
+        introStart = 0;
+        intro = 0;
+      }
+      const shouldRun = entry.isIntersecting && (!isFooter || visible || entry.intersectionRatio >= 0.25);
+      if (shouldRun === visible) return;
+      visible = shouldRun;
+      updateLoop();
+    },
+    { threshold: [0, 0.25] }
+  );
+  intersectionObserver.observe(canvas);
+  motionMql.addEventListener("change", updateLoop);
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    intersectionObserver.disconnect();
+    motionMql.removeEventListener("change", updateLoop);
+    resizeObserver.disconnect();
+    darkMql.removeEventListener("change", draw);
+    gl.deleteBuffer(buffer);
+  };
+}
+
 /**
  * Grain that fills its positioned parent.
  * - "horizon": light over the edge of a planet, which rises on load and scatters on scroll
  * - "footer": a gradient that rises into place each time it scrolls into view, then stays still
  */
-export default function Grain({ variant }: { variant: "horizon" | "footer" }) {
+export default function Grain({ variant }: { variant: Variant }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl", { antialias: false });
-    if (!canvas || !gl) {
-      // No horizon to wait for
-      if (variant === "horizon") revealAfterHorizon(0);
-      return;
-    }
+    if (!canvas) return;
+    if (variant === "horizon") return startGrain(canvas, variant);
 
-    const program = createProgram(gl);
-    if (!program) return;
-    gl.useProgram(program);
-
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, "a_pos");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    const uSize = gl.getUniformLocation(program, "u_size");
-    const uDark = gl.getUniformLocation(program, "u_dark");
-    const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const uTime = gl.getUniformLocation(program, "u_time");
-    const isFooter = variant === "footer";
-    gl.uniform1f(gl.getUniformLocation(program, "u_footer"), isFooter ? 1 : 0);
-    const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const uIntro = gl.getUniformLocation(program, "u_intro");
-    const uScroll = gl.getUniformLocation(program, "u_scroll");
-    let introStart = 0;
-    let intro = 0;
-    let scroll = 0;
-
-    const draw = () => {
-      const width = Math.max(1, canvas.clientWidth);
-      const height = Math.max(1, canvas.clientHeight);
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-      gl.viewport(0, 0, width, height);
-      gl.uniform2f(uSize, width, height);
-      gl.uniform1f(uDark, darkMql.matches ? 1 : 0);
-      gl.uniform1f(uTime, motionMql.matches ? 2.4 : performance.now() * 0.0005);
-      gl.uniform1f(uIntro, motionMql.matches ? 1 : intro);
-      gl.uniform1f(uScroll, motionMql.matches ? 0 : scroll);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    // Also fires once on observe, which does the first draw
-    const resizeObserver = new ResizeObserver(draw);
-    resizeObserver.observe(canvas);
-    darkMql.addEventListener("change", draw);
-
-    let rafId = 0;
-    let lastDraw = 0;
-    let visible = false;
-    const tick = (now: number) => {
-      if (!introStart) {
-        introStart = now;
-        if (!isFooter) revealAfterHorizon();
-      }
-      intro = 1 - Math.pow(1 - Math.min(1, (now - introStart) / INTRO_MS), 3);
-
-      // Ease towards the scroll position so mouse wheel steps look smooth
-      const travel = canvas.getBoundingClientRect().bottom + window.scrollY;
-      const target = Math.min(1, Math.max(0, window.scrollY / travel));
-      const moving = Math.abs(target - scroll) > 0.001;
-      scroll = moving ? scroll + (target - scroll) * 0.18 : target;
-
-      // Full frame rate only while something is reacting; the idle drift needs less
-      if (moving || intro < 1 || now - lastDraw >= FRAME_MS - 2) {
-        lastDraw = now;
-        draw();
-      }
-      // The footer has nothing left to animate once it has settled
-      rafId = isFooter && intro === 1 ? 0 : requestAnimationFrame(tick);
-    };
-    const updateLoop = () => {
-      cancelAnimationFrame(rafId);
-      if (motionMql.matches) draw();
-      else if (visible && !(isFooter && intro === 1)) rafId = requestAnimationFrame(tick);
-    };
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (isFooter && !entry.isIntersecting) {
-          // Fully out of view: rewind so the next visit plays it again
-          introStart = 0;
-          intro = 0;
-        }
-        const shouldRun = entry.isIntersecting && (!isFooter || visible || entry.intersectionRatio >= 0.25);
-        if (shouldRun === visible) return;
-        visible = shouldRun;
-        updateLoop();
-      },
-      { threshold: [0, 0.25] }
-    );
-    intersectionObserver.observe(canvas);
-    motionMql.addEventListener("change", updateLoop);
-
+    // The footer is far below, so it costs nothing until someone gets close
+    let stop: (() => void) | undefined;
+    const cancel = whenNear(canvas, () => {
+      stop = startGrain(canvas, variant);
+    });
     return () => {
-      cancelAnimationFrame(rafId);
-      intersectionObserver.disconnect();
-      motionMql.removeEventListener("change", updateLoop);
-      resizeObserver.disconnect();
-      darkMql.removeEventListener("change", draw);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
+      cancel();
+      stop?.();
     };
   }, [variant]);
 
