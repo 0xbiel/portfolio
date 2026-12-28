@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 
 const FRAME_MS = 1000 / 30;
 const INTRO_MS = 1800;
+// The rise eases out, so by this point it is about 97% done
+const REVEAL_MS = INTRO_MS * 0.7;
 
 const VERTEX = `
 attribute vec2 a_pos;
@@ -113,14 +115,14 @@ function createProgram(gl: WebGLRenderingContext) {
   return program;
 }
 
-/** Times `[data-after-horizon]` elements to appear when the horizon, starting now, has risen. */
-function revealAfterHorizon() {
+/** Times `[data-after-horizon]` elements to appear as the horizon, starting now, settles. */
+function revealAfterHorizon(wait = REVEAL_MS) {
   document.querySelectorAll("[data-after-horizon]").forEach((element) => {
     const [animation] = element.getAnimations();
     // Skip anything already revealed by its fallback delay
     if (!animation?.effect || animation.effect.getComputedTiming().progress !== 0) return;
     if (Number(animation.currentTime) >= Number(animation.effect.getTiming().delay)) return;
-    animation.effect.updateTiming({ delay: Number(animation.currentTime) + INTRO_MS });
+    animation.effect.updateTiming({ delay: Number(animation.currentTime) + wait });
   });
 }
 
@@ -135,7 +137,11 @@ export default function Grain({ variant }: { variant: "horizon" | "footer" }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const gl = canvas?.getContext("webgl", { antialias: false });
-    if (!canvas || !gl) return;
+    if (!canvas || !gl) {
+      // No horizon to wait for
+      if (variant === "horizon") revealAfterHorizon(0);
+      return;
+    }
 
     const program = createProgram(gl);
     if (!program) return;

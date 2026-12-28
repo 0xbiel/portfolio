@@ -5,7 +5,7 @@
   --paper-elevated: #ffffff;
   --surface: #f7f7f8;
   --ink: #0a0a0a;
-  --muted: #66666d;
+  --muted: #55555c;
   --line: rgba(10, 10, 10, 0.14);
   --line-strong: rgba(10, 10, 10, 0.26);
   --purple: #8e4ec6;
@@ -22,7 +22,7 @@
     --paper-elevated: #0d0d10;
     --surface: #121215;
     --ink: #f4f4f5;
-    --muted: #93939d;
+    --muted: #b0b0ba;
     --line: rgba(255, 255, 255, 0.14);
     --line-strong: rgba(255, 255, 255, 0.26);
     --purple: #a564e3;
@@ -61,7 +61,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--purple);
+  background-color: #8e4ec6;
   color: #ffffff;
 }
 
@@ -102,9 +102,20 @@ body {
     );
   }
 
+  /* Fixed shade: the lighter dark-mode purple is too pale behind white text */
+  /* The notched clip would cut off an outside focus ring */
+  .pixel-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+
   .pixel-pill-purple {
-    background-color: var(--purple);
+    background-color: #8e4ec6;
     color: #ffffff;
+  }
+
+  .pixel-pill-purple:hover {
+    background-color: #7a3cb3;
   }
 
   .pixel-pill-green {

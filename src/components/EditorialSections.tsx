@@ -1,64 +1,62 @@
-import { credentials, education, languages, participations } from "@/data/portfolio";
+import PhotoFigure from "@/components/PhotoFigure";
+import { credentials, education, eventPhoto, experience, participations } from "@/data/portfolio";
 
 export default function EditorialSections() {
   const [degree] = education;
-  const dates = [...new Set(credentials.map((credential) => credential.issued))];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="mx-auto grid max-w-[1280px] scroll-mt-8 gap-10 px-5 pb-20 sm:px-10 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:pb-28">
-      <div className="reveal-on-scroll">
-        <h2 id="about-title" className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
-          About me<span className="text-[var(--purple)]">.</span>
-        </h2>
-        <p className="mt-6 max-w-[36ch] text-xl leading-snug tracking-tight sm:text-2xl">
-          I’m from Mallorca and study in Valencia. A lot of my projects start with something I want to do on my Mac that doesn’t quite work yet.
-        </p>
-        <p className="mt-4 max-w-[42ch] leading-relaxed text-[var(--muted)]">
-          One of those projects started with a racing wheel that wouldn’t push back. Now I’m working on getting the game itself to run natively.
-        </p>
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {languages.map(({ name, level }) => (
-            <li key={name}>{name} <span className="text-[var(--muted)]">· {level}</span></li>
-          ))}
-        </ul>
-      </div>
-      <div id="background" className="reveal-on-scroll">
-        <h3 className="editorial-kicker mb-6">Education & credentials</h3>
-        <ol className="ml-1 border-l border-[var(--line-strong)] pl-6">
-          <li className="relative pb-7">
-            <span aria-hidden="true" className="absolute top-1 -left-[29px] size-[9px] bg-[var(--purple)]" />
-            <p className="editorial-kicker">{degree.period}</p>
-            <h4 className="mt-1 text-lg leading-snug font-medium tracking-tight">{degree.program}</h4>
-            <p className="mt-1 text-sm text-[var(--muted)]">{degree.institution}</p>
-            <p className="mt-2 text-sm">{degree.highlights[0]}</p>
-          </li>
-          {dates.map((date) => (
-            <li key={date} className="relative space-y-2 pb-7 last:pb-0">
-              <span aria-hidden="true" className="absolute top-1 -left-[29px] size-[9px] bg-[var(--ink)]" />
-              <p className="editorial-kicker">{date}</p>
-              {credentials.filter((item) => item.issued === date).map((item) => (
-                <details key={item.credentialId} className="text-sm">
-                  <summary className="cursor-pointer marker:text-[var(--muted)]">
-                    {item.title} <span className="text-[var(--muted)]">· {item.issuer}</span>
-                  </summary>
-                  <p className="mt-1 pl-4 font-mono text-xs break-all text-[var(--muted)]">
-                    ID {item.credentialId}{item.expires && ` · Expires ${item.expires}`}
-                  </p>
-                </details>
-              ))}
-            </li>
-          ))}
-        </ol>
-        <details className="mt-8 border-t border-[var(--line)] pt-5">
-          <summary className="cursor-pointer font-medium">Events & programmes</summary>
+    <section id="background" aria-labelledby="background-title" className="mx-auto max-w-[1280px] scroll-mt-8 px-5 pb-20 sm:px-10 lg:pb-28">
+      <div className="grid gap-10 border-t border-[var(--line-strong)] pt-8 sm:pt-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <div className="reveal-on-scroll lg:sticky lg:top-8 lg:self-start">
+          <h2 id="background-title" className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">
+            Background<span className="text-[var(--purple)]">.</span>
+          </h2>
+          <div className="mt-10 hidden lg:block">
+            <PhotoFigure photo={eventPhoto} shape="aspect-[3/2]" sizes="(min-width: 1024px) 450px, 100vw" />
+          </div>
+        </div>
+        <div className="reveal-on-scroll lg:pt-3">
+          <h3 className="editorial-kicker">Experience</h3>
+          <div className="mt-3 grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+            <h4 className="text-xl leading-snug font-medium tracking-tight">{experience.org}</h4>
+            <p className="text-sm text-[var(--muted)]">{experience.title}</p>
+            <p className="text-sm text-[var(--muted)] sm:col-start-2 sm:row-start-1">{experience.period}</p>
+            <p className="mt-1 max-w-[62ch] leading-relaxed sm:col-span-2">{experience.summary}</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-[var(--muted)] uppercase sm:col-span-2">
+              {experience.tools.join(" · ")}
+            </p>
+          </div>
+
+          <div className="mt-10 lg:hidden">
+            <PhotoFigure photo={eventPhoto} shape="aspect-[3/2]" sizes="(min-width: 1024px) 450px, 100vw" />
+          </div>
+
+          <h3 className="editorial-kicker mt-10">Education</h3>
+          <h4 className="mt-3 text-xl leading-snug font-medium tracking-tight">{degree.program}</h4>
+          <p className="mt-1 text-sm text-[var(--muted)]">{degree.institution}, {degree.location} · {degree.period}</p>
+          <p className="mt-2">{degree.highlights[0]}</p>
+
+          <h3 className="editorial-kicker mt-10">Competitions & programmes</h3>
           {participations.map((item) => (
-            <article key={item.title} className="mt-5 text-sm">
-              <p className="editorial-kicker">{item.period}</p>
-              <h4 className="mt-1 font-medium">{item.title}</h4>
-              <p className="mt-1 leading-relaxed text-[var(--muted)]">{item.summary}</p>
+            <article key={item.title} className="mt-4 grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+              <h4 className="font-medium">{item.title}</h4>
+              <p className="text-sm text-[var(--muted)]">{item.period}</p>
+              <p className="text-sm sm:col-span-2">{item.org}</p>
+              <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--muted)] sm:col-span-2">{item.summary}</p>
             </article>
           ))}
-        </details>
+
+          <details className="mt-8 border-t border-[var(--line)] pt-2 text-sm">
+            <summary className="cursor-pointer py-3 font-medium">Courses ({credentials.length})</summary>
+            <ul className="mt-1 space-y-2">
+              {credentials.map((item) => (
+                <li key={item.credentialId}>
+                  {item.title} <span className="text-[var(--muted)]">· {item.issuer}, {item.issued}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
       </div>
     </section>
   );

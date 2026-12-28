@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export default function ProjectDemo({ src, poster, preview }: { src: string; poster: string; preview: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [showPoster, setShowPoster] = useState(false);
-
+  const [showPoster, setShowPoster] = useState(true);
   const [hovering, setHovering] = useState(false);
-
-  useEffect(() => {
-    if (video.current?.paused) setShowPoster(true);
-  }, []);
 
   function play() {
     const player = video.current;
@@ -26,6 +21,7 @@ export default function ProjectDemo({ src, poster, preview }: { src: string; pos
       <video
         ref={video}
         controls={!showPoster}
+        aria-hidden={showPoster}
         tabIndex={showPoster ? -1 : 0}
         playsInline
         preload="none"

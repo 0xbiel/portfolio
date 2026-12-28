@@ -3,8 +3,6 @@ import Grain from "@/components/Grain";
 import { PixelArrow } from "@/components/PixelMark";
 
 export default function PixelBanner() {
-  const [linkedIn, ...otherProfiles] = profile.socials;
-
   return (
     <footer id="contact" className="text-[var(--ink)]">
       <div className="reveal-on-scroll mx-auto grid max-w-[1280px] grid-cols-1 px-5 sm:px-10 md:grid-cols-12">
@@ -14,21 +12,24 @@ export default function PixelBanner() {
           </h2>
         </div>
         <div className="flex flex-col items-start justify-between gap-5 pb-6 md:col-span-6 md:py-[30px] md:pl-10 lg:col-span-5">
-          <a
-            href={linkedIn.href}
-            target="_blank"
-            rel="noopener noreferrer me"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.07em] uppercase hover:text-[var(--purple)] sm:text-[13px]"
-          >
-            Connect on {linkedIn.label} <PixelArrow className="size-3 text-[var(--purple)]" />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href={`mailto:${profile.email}`}
+              className="pixel-btn pixel-pill-purple inline-flex h-10 items-center gap-2 px-5 text-sm font-medium transition-colors"
+            >
+              Email me <PixelArrow className="size-3" />
+            </a>
+          </div>
+          <a href={`mailto:${profile.email}`} className="py-2 font-mono text-xs hover:text-[var(--purple)] sm:text-[13px]">
+            {profile.email}
           </a>
           <p className="max-w-[38ch] text-sm leading-[1.5] text-[var(--muted)]">
-            Trying one of my projects or working on something similar? I’d love to hear what you’re building.
+            Trying one of my projects or building something similar? I’d love to hear from you.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 font-mono text-[11px] tracking-[0.07em] text-[var(--muted)] uppercase sm:text-xs md:col-span-12">
-          <nav aria-label="Other social profiles" className="flex gap-4 sm:gap-6">
-            {otherProfiles.map((social) => (
+          <nav aria-label="Social profiles" className="flex flex-wrap gap-x-4 sm:gap-6">
+            {profile.socials.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
