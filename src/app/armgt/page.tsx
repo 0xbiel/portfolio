@@ -25,7 +25,7 @@ const problems = [
     title: "The renderer was on the wrong CPU cores",
     paragraphs: [
       "At one point I couldn’t get much past 40 FPS, and I assumed translating the graphics was simply too heavy. Profiling said otherwise: the thread every frame waits for spent over a quarter of its cycles on the Mac’s slower efficiency cores.",
-      "Asking macOS for high priority wasn’t enough. So the renderer now asks for a fixed slice of every frame: 12 milliseconds out of 16.7. That helps keep the thread on performance cores, though macOS can take it back if it overruns for long. Along with less work per draw and a better optimized build, it made races faster.",
+      "Asking macOS for high priority wasn’t enough. So the renderer now asks for a fixed amount of processor time: 12 milliseconds out of every 16.7. That helps keep the thread on performance cores, though macOS can take it back if it overruns for long. Along with less work per draw and a better optimized build, it made races faster.",
     ],
     source: { label: "See the scheduling code", path: "daemon/src/renderer_bridge.cpp#L773-L796" },
   },
@@ -35,15 +35,15 @@ const problems = [
       "Split screen was slow, which seemed fair for drawing two views. But the game draws each view into a corner of one larger image, then reads the whole image back. The renderer only knew about the corners, so it copied the image through the CPU three times per frame.",
       "Keeping it on the GPU made split screen about twice as fast.",
     ],
-    source: { label: "See the fix", path: "metal-backend/src/metal_backend.mm#L5965-L5975" },
+    source: { label: "See the fix", path: "metal-backend/src/metal_backend.mm#L9417-L9457" },
   },
   {
     title: "x86 and ARM disagree about order",
     paragraphs: [
       "On the PS4’s processor, when one thread writes data and then signals “ready”, other threads see them in that order. ARM doesn’t promise that. One game thread could see the signal before the data.",
-      "The translated code was missing that guarantee in its vector and floating-point instructions. I added it, along with a stress test where two threads pass messages. In that test, millions of messages arrived before their data without the fix. With it, none did in a run of over 180 million.",
+      "The translated code was missing that guarantee in its vector and floating-point instructions. I added it, along with a stress test where two threads pass messages. Without the fix, the test saw the signal before its data millions of times. With it, that never happened in over 180 million checks.",
     ],
-    source: { label: "See the ordering test", path: "tests/test_vector_order.py" },
+    source: { label: "See the ordering test", path: "tests/test_vector_order.py#L28-L59" },
   },
   {
     title: "The road was showing up on walls",
@@ -59,7 +59,7 @@ const problems = [
       "In the game’s LAN mode, whoever hosts can’t drive. So armGT runs a second, hidden copy of the game with no window, picture or sound. It uses about 4 GB of memory and drops to background priority once the room is open.",
       "One Mac can now host a room and race in it at the same time. Racing between two separate Macs is still untested.",
     ],
-    source: { label: "See the hidden host", path: "scripts/armgt_server.py#L36" },
+    source: { label: "See the hidden host", path: "scripts/armgt_server.py#L73-L94" },
   },
 ];
 
@@ -74,10 +74,10 @@ export default function ArmGT() {
           How I built armGT<span className="text-[var(--purple)]">.</span>
         </h1>
         <p className="slide-on-load mt-6 max-w-[46ch] text-xl leading-snug tracking-tight text-[var(--muted)] [--reveal-delay:120ms] sm:text-2xl">
-          Gran Turismo 7 is a PS4 game. I wanted to race it on my Mac, so I had to find out what was in the way.
+          Gran Turismo 7 is a PlayStation game. I wanted to race the PS4 version on my Mac, so I had to find out what was in the way.
         </p>
         <div className="mt-10 lg:mt-14">
-          <ProjectDemo src={leadProject.video} poster={leadProject.poster} preview={leadProject.preview} priority />
+          <ProjectDemo src={leadProject.video} poster={leadProject.poster} preview={leadProject.preview} sizes="(min-width: 1280px) 1200px, 92vw" priority />
         </div>
 
         <section aria-labelledby="rosetta" className="mt-16 grid gap-6 border-t border-[var(--line-strong)] pt-8 sm:pt-10 lg:mt-24 lg:grid-cols-[2fr_3fr] lg:gap-20">

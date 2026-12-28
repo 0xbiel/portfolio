@@ -7,11 +7,19 @@ interface ProjectDemoProps {
   src: string;
   poster: string;
   preview: string;
+  /** How wide the demo is shown, so the browser picks a sharp enough image */
+  sizes?: string;
   /** Set when the demo is on screen as the page opens */
   priority?: boolean;
 }
 
-export default function ProjectDemo({ src, poster, preview, priority }: ProjectDemoProps) {
+export default function ProjectDemo({
+  src,
+  poster,
+  preview,
+  sizes = "(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 92vw",
+  priority,
+}: ProjectDemoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [showPoster, setShowPoster] = useState(true);
   const [hovering, setHovering] = useState(false);
@@ -33,7 +41,7 @@ export default function ProjectDemo({ src, poster, preview, priority }: ProjectD
         alt=""
         fill
         priority={priority}
-        sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 92vw"
+        sizes={sizes}
         className="object-contain"
       />
       <video
