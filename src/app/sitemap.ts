@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // Change this when the content changes; search engines ignore dates that move on every build
-const lastModified = "2026-12-28";
+const lastModified = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
