@@ -155,11 +155,12 @@ export const archiveProjects: ArchiveProject[] = [
     tools: ["Swift", "AppKit"],
   },
   {
-    title: "UPV Grade Stats",
+    title: "Grade Stats",
     year: "2025",
-    summary: "A web app for students and teachers to compare grades across a class, with encrypted share links.",
+    summary: "Paste a class’s UPV grades and see the average, pass rate and distribution, then share them with an encrypted link.",
     links: [
-      { label: "GitHub", href: "https://github.com/0xbiel/upv-grade-stats" },
+      { label: "Website", href: "https://grades.biel.codes" },
+      { label: "GitHub", href: "https://github.com/0xbiel/grade-stats" },
     ],
     tools: ["Next.js", "Supabase"],
   },
